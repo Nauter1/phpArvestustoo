@@ -30,7 +30,7 @@ global $yhendus;
     $paring = $yhendus->prepare(
         "SELECT id, OpetajaNimi, Paev, Tund, Klassiruum, Periood, Kommentaar
      FROM konsultatsioonid
-     group by OpetajaNimi
+     group by OpetajaNimi, Periood
      having count(*) > 1"
     );
     $paring->bind_result(
@@ -58,6 +58,44 @@ global $yhendus;
         echo "</tr>";
     }
     ?>
+</table>
+
+<h2>Konsultatsioonideta Õpetajad</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Õpetaja</th>
+        <th>Periood</th>
+    </tr>
+<?php
+$paring = $yhendus->prepare(
+    "SELECT id, OpetajaNimi, Periood
+     FROM konsultatsioonid
+     group by OpetajaNimi, Periood
+     having count(*) < 1"
+);
+$paring->bind_result(
+    $id, $OpetajaNimi, $Periood
+);
+$paring->execute();
+
+while ($paring->fetch()) {
+    echo "<tr>";
+    echo "<td>$id</td>";
+    echo "<td>" . htmlspecialchars($OpetajaNimi) . "</td>";
+    echo "<td>" . htmlspecialchars($Periood) . "</td>";
+
+    echo "<td>".nl2br(htmlspecialchars($Kommentaar))."</td>";
+    echo "<td>
+        <form action='?' method='post' id='kommentaarform'>
+            <input type='hidden' name='uus_kommentaar_id' value='$id'>
+            <input type='text' name='uus_kommentaar' id='uus_kommentaar'>
+            <input type='submit' value='OK'>
+        </form>
+    </td>";
+    echo "</tr>";
+}
+?>
 </table>
 </body>
 </html>
