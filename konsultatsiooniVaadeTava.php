@@ -30,8 +30,8 @@ global $yhendus;
     $paring = $yhendus->prepare(
         "SELECT id, OpetajaNimi, Paev, Tund, Klassiruum, Periood, Kommentaar
      FROM konsultatsioonid
-     group by OpetajaNimi, Periood
-     having count(*) > 1"
+     "
+    /*having count(OpetajaNimi) > 1"  Kuna iga opetajal peab olema 2 konsultatsiooni iga periood*/
     );
     $paring->bind_result(
         $id, $OpetajaNimi, $Paev, $Tund, $Klassiruum, $Periood, $Kommentaar
@@ -70,9 +70,7 @@ global $yhendus;
 <?php
 $paring = $yhendus->prepare(
     "SELECT id, OpetajaNimi, Periood
-     FROM konsultatsioonid
-     group by OpetajaNimi, Periood
-     having count(*) < 1"
+     FROM konsultatsioonid" /* Loodetavasti näitab kõik õpetajad kellel pole 2 konsultatsiooni*/
 );
 $paring->bind_result(
     $id, $OpetajaNimi, $Periood
