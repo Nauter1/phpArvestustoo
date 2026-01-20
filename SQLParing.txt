@@ -1,0 +1,48 @@
+Kasuta XAMPPis SQL kood:
+
+-- 1. Loo kasutaja
+
+CREATE USER IF NOT EXISTS 'opilaneKaur'
+
+IDENTIFIED BY '12345';
+
+
+
+-- 2. Loo andmebaas
+
+CREATE DATABASE IF NOT EXISTS Konsultatsioon
+
+CHARACTER SET utf8mb4
+
+COLLATE utf8mb4_estonian_ci;
+
+-- 3. Kasuta andmebaasi
+USE Konsultatsioon;
+
+-- 4. Anna õigused kasutajale opilane
+
+GRANT ALL PRIVILEGES ON Konsultatsioon.* TO 'opilaneKaur';
+
+
+
+
+
+
+
+
+
+-- 5. Loo tabel laulud
+
+CREATE TABLE IF NOT EXISTS konsultatsioonid (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    OpetajaNimi VARCHAR(100) NOT NULL,
+    Paev VARCHAR(100) NOT NULL,
+    Tund INT DEFAULT 0,
+    Klassiruum VARCHAR(100) NOT NULL,
+    Periood INT Default 0,
+    Kommentaar TEXT Default ""
+);
+
+
+
+
