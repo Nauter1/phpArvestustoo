@@ -51,6 +51,10 @@ nav{
     display: inline;
 }
 
-nav > ul > li > a{
+a{
+    color:white;
+}
+td>button{
+    background-color:darkred;
     color:white;
 }

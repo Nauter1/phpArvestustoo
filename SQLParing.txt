@@ -1,14 +1,5 @@
 Kasuta XAMPPis SQL kood:
-
--- 1. Loo kasutaja
-
-CREATE USER IF NOT EXISTS 'opilaneKaur'
-
-IDENTIFIED BY '12345';
-
-
-
--- 2. Loo andmebaas
+-- 1. Loo andmebaas
 
 CREATE DATABASE IF NOT EXISTS Konsultatsioon
 
@@ -16,20 +7,18 @@ CHARACTER SET utf8mb4
 
 COLLATE utf8mb4_estonian_ci;
 
--- 3. Kasuta andmebaasi
+-- 2. Kasuta andmebaasi
 USE Konsultatsioon;
+
+-- 3. Loo kasutaja
+
+CREATE USER IF NOT EXISTS 'opilaneKaur'
+
+IDENTIFIED BY '12345';
 
 -- 4. Anna õigused kasutajale opilane
 
 GRANT ALL PRIVILEGES ON Konsultatsioon.* TO 'opilaneKaur';
-
-
-
-
-
-
-
-
 
 -- 5. Loo tabel konsultatsioonid
 

@@ -56,15 +56,15 @@ if (isset($_REQUEST['uus_kommentaar_id'])) {
      "
         );*/
         $paring = $yhendus->prepare("SELECT id, OpetajaNimi, Paev, Tund, Klassiruum, Periood, Kommentaar FROM konsultatsioonid 
-                                    WHERE OpetajaNimi IN(SELECT OpetajaNimi FROM konsultatsioonid 
-                                    WHERE Periood = $otsing Having count(OpetajaNimi) > 1)"
+                                    WHERE Periood = $otsing AND OpetajaNimi IN (SELECT OpetajaNimi FROM konsultatsioonid 
+                                    WHERE Periood = $otsing Having count(OpetajaNimi) >= 2)"
         );
         $paring->bind_result(
             $id, $OpetajaNimi, $Paev, $Tund, $Klassiruum, $Periood, $Kommentaar
         );
         $paring->execute();
 
-        while ($paring->fetch()) {
+
             echo "<tr>";
             echo "<td>$id</td>";
             echo "<td>" . htmlspecialchars($OpetajaNimi) . "</td>";
@@ -82,7 +82,7 @@ if (isset($_REQUEST['uus_kommentaar_id'])) {
         </form>
     </td>";
             echo "</tr>";
-        }
+
     }
     else {
         $paring = $yhendus->prepare(
@@ -123,22 +123,32 @@ if(!empty($_POST["otsing"])) {
     $otsing = $_POST["otsing"];
     $paring = $yhendus->prepare(
         "SELECT id, OpetajaNimi
-     FROM konsultatsioonid where Periood = $otsing having Count(OpetajaNimi) >= 2" /* Loodetavasti näitab kõik õpetajad kellel pole 2 konsultatsiooni*/
+     FROM konsultatsioonid where Periood = $otsing having Count(OpetajaNimi) < 2" /* Loodetavasti näitab kõik õpetajad kellel pole 2 konsultatsiooni*/
     );
     $paring->bind_result(
         $id, $OpetajaNimi
     );
     $paring->execute();
 
-        echo "<h2>Vaba ajaga Õpetajad</h2>
+    echo "<h2>Vaba ajaga Õpetajad</h2>
 <table>
     <tr>
         <th>Õpetaja</th>
     </tr>";
-        if ($OpetajaNimi != "Kris") { echo "<tr><td>Kris</td></tr>";}
-        if ($OpetajaNimi != "Mari") { echo "<tr><td>Mari</td></tr>";}
-        if ($OpetajaNimi != "Jüri") { echo "<tr><td>Jüri</td></tr>";}
-        if ($OpetajaNimi != "Anneli") { echo "<tr><td>Anneli</td></tr>";}
+
+            if ($OpetajaNimi != "Kris") {
+                echo "<tr><td>Kris</td></tr>";
+            }
+            if ($OpetajaNimi != "Mari") {
+                echo "<tr><td>Mari</td></tr>";
+            }
+            if ($OpetajaNimi != "Jüri") {
+                echo "<tr><td>Jüri</td></tr>";
+            }
+            if ($OpetajaNimi != "Anneli") {
+                echo "<tr><td>Anneli</td></tr>";
+            }
+
     }
 ?>
 </table>
