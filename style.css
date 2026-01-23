@@ -50,3 +50,7 @@ li{
 nav{
     display: inline;
 }
+
+nav > ul > li > a{
+    color:white;
+}
