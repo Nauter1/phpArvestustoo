@@ -1,0 +1,52 @@
+*{
+    background-color: #6a6a6a;
+    font-family: "Book Antiqua";
+}
+h1{
+    border: 2px solid black;
+    padding: 2px;
+    text-align:center;
+    background-color: #c55050;
+}
+
+h2{
+    width: 25%;
+    border: 2px solid black;
+    padding: 2px;
+    text-align:center;
+    background-color: #c55050;
+}
+
+table{
+    border: 2px solid black;
+    background-color: #c55050;
+}
+tr,th,td{
+    border: 2px solid black;
+    background-color: #c55050;
+}
+
+tr,th,td,a,img,input,label,textarea,select{
+    background-color: #c55050;
+}
+
+#kommentaarform{
+    background-color: #c55050;
+}
+
+img{
+    max-width: 250px;
+    max-height:250px;
+}
+
+li{
+    border: 2px solid black;
+    background-color: #c55050;
+    padding: 2px;
+    width: 125px;
+    display: inline;
+}
+
+nav{
+    display: inline;
+}

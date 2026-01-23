@@ -13,7 +13,7 @@ if (
          VALUES (?, ?, ?, ?, ?)"
     );
     $paring->bind_param(
-        'sssss',
+        'ssisi',
         $_REQUEST['OpetajaNimi'],
         $_REQUEST['Paev'],
         $_REQUEST['Tund'],
@@ -21,8 +21,9 @@ if (
         $_REQUEST['Periood']
     );
     $paring->execute();
-    header("Location: " . $_SERVER['PHP_SELF']);
-    exit;
+    echo "Konsultatsioon lisatud!";
+    //header("Location: " . $_SERVER['PHP_SELF']);
+    //exit;
 }
 ?>
 <!DOCTYPE html>
@@ -30,26 +31,37 @@ if (
 <head>
     <meta charset="UTF-8">
     <title>Konsultatsiooni lisamine</title>
-    <!--<link rel="stylesheet" href="haalStyle.css">-->
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <h2>Lisa Konsultatsioon</h2>
 <form>
-    <label>Opetaja Nimi:</label><br>
-    <input type="text" name="OpetajaNimi"><br><br>
+    <label for="opetajaNimi">Choose a car:</label><br>
+    <select name="opetajaNimi" id="opetajaNimi">
+        <option value="Kris">Kris</option>
+        <option value="Mari">Mari</option>
+        <option value="Jüri">Jüri</option>
+        <option value="Anneli">Anneli</option>
+    </select> <br><br>
 
-    <label>Paev:</label><br>
-    <input type="text" name="Paev"><br><br>
+    <label for="paev">Choose a car:</label><br>
+    <select name="paev" id="paev">
+        <option value="Esmaspäev">Esmaspäev</option>
+        <option value="Teisipäev">Teisipäev</option>
+        <option value="Kolmapäev">Kolmapäev</option>
+        <option value="Neljapäev">Neljapäev</option>
+        <option value="Reede">Reede</option>
+    </select> <br><br>
 
-    <label>Tund:</label><br>
-    <input type="text" name="Tund"><br><br>
+    <label for="Tund">Tund:</label><br>
+    <input type="number" min="1" max="12" name="Tund" id="Tund" placeholder="1"><br><br>
 
-    <label>Klassiruum:</label><br>
-    <input type="text" name="Klassiruum"><br><br>
+    <label for="Klassiruum">Klassiruum:</label><br>
+    <input type="text" name="Klassiruum" placeholder="A001" id="Klassiruum"><br><br>
 
-    <label>Periood:</label><br>
-    <input type="text" name="Periood"><br><br>
+    <label for="Periood">Periood:</label><br>
+    <input type="number" min="1" max="4" name="Periood" id="Periood" placeholder="1"><br><br>
 
     <input type="submit" value="Lisa Konsultatsioon">
 </form>
