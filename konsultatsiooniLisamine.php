@@ -16,7 +16,7 @@
 </nav>
 <h2>Lisa Konsultatsioon</h2>
 <form>
-    <label for="opetajaNimi">Choose a car:</label><br>
+    <label for="opetajaNimi">Vali Õpetaja:</label><br>
     <select name="OpetajaNimi" id="OpetajaNimi">
         <option value="Kris">Kris</option>
         <option value="Mari">Mari</option>
@@ -24,7 +24,7 @@
         <option value="Anneli">Anneli</option>
     </select> <br><br>
 
-    <label for="Paev">Choose a car:</label><br>
+    <label for="Paev">Vali nädalapäev:</label><br>
     <select name="Paev" id="Paev">
         <option value="Esmaspäev">Esmaspäev</option>
         <option value="Teisipäev">Teisipäev</option>

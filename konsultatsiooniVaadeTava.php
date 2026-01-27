@@ -33,7 +33,29 @@ if (isset($_REQUEST['uus_kommentaar_id'])) {
     <input type="number" min="1" max="4" name="otsing" id="otsing" placeholder="1">
     <input type="submit" value="Otsi">
 </form>
-
+<?php
+/*
+if(!empty($_POST["otsing"])) {
+    $otsing = $_POST["otsing"];
+    $paring = $yhendus->prepare(
+        "SELECT OpetajaNimi FROM konsultatsioonid where OpetajaNimi NOT in ('Kris','Mari','Jüri','Anneli')"
+    );
+    $paring->bind_result(
+        $OpetajaNimi
+    );
+    $paring->execute();
+    echo "<h2>Konsultatsioonideta Õpetajad</h2>
+<table>
+    <tr>
+        <th>Õpetaja</th>
+    </tr>";
+    while ($paring->fetch()){
+        echo "<tr><th>$OpetajaNimi</th></tr>";
+    }
+}
+echo "</table>";*/
+?>
+<br><br>
 <table>
     <tr>
         <th>ID</th>
@@ -50,21 +72,18 @@ if (isset($_REQUEST['uus_kommentaar_id'])) {
     <?php
     if(!empty($_POST["otsing"])) {
         $otsing = $_POST["otsing"]; //Et kontrollida perioodi järgi
-     /*   $paring = $yhendus->prepare(
-            "SELECT id, OpetajaNimi, Paev, Tund, Klassiruum, Periood, Kommentaar
-     FROM konsultatsioonid WHERE Periood = $otsing Having (Count(OpetajaNimi) > 1)
-     "
+        /*$paring = $yhendus->prepare("SELECT id, OpetajaNimi, Paev, Tund, Klassiruum, Periood, Kommentaar FROM konsultatsioonid
+                                    WHERE Periood = $otsing AND OpetajaNimi like (SELECT OpetajaNimi FROM konsultatsioonid 
+                                    WHERE Periood = $otsing Having count(OpetajaNimi) >= 2)"
         );*/
         $paring = $yhendus->prepare("SELECT id, OpetajaNimi, Paev, Tund, Klassiruum, Periood, Kommentaar FROM konsultatsioonid 
-                                    WHERE Periood = $otsing AND OpetajaNimi IN (SELECT OpetajaNimi FROM konsultatsioonid 
-                                    WHERE Periood = $otsing Having count(OpetajaNimi) >= 2)"
-        );
+                                    WHERE Periood = $otsing");
         $paring->bind_result(
             $id, $OpetajaNimi, $Paev, $Tund, $Klassiruum, $Periood, $Kommentaar
         );
         $paring->execute();
 
-
+        while ($paring->fetch()){
             echo "<tr>";
             echo "<td>$id</td>";
             echo "<td>" . htmlspecialchars($OpetajaNimi) . "</td>";
@@ -82,6 +101,8 @@ if (isset($_REQUEST['uus_kommentaar_id'])) {
         </form>
     </td>";
             echo "</tr>";
+        }
+
 
     }
     else {
@@ -118,39 +139,5 @@ if (isset($_REQUEST['uus_kommentaar_id'])) {
     ?>
 </table>
 
-<?php
-if(!empty($_POST["otsing"])) {
-    $otsing = $_POST["otsing"];
-    $paring = $yhendus->prepare(
-        "SELECT id, OpetajaNimi
-     FROM konsultatsioonid where Periood = $otsing having Count(OpetajaNimi) < 2" /* Loodetavasti näitab kõik õpetajad kellel pole 2 konsultatsiooni*/
-    );
-    $paring->bind_result(
-        $id, $OpetajaNimi
-    );
-    $paring->execute();
-
-    echo "<h2>Vaba ajaga Õpetajad</h2>
-<table>
-    <tr>
-        <th>Õpetaja</th>
-    </tr>";
-
-            if ($OpetajaNimi != "Kris") {
-                echo "<tr><td>Kris</td></tr>";
-            }
-            if ($OpetajaNimi != "Mari") {
-                echo "<tr><td>Mari</td></tr>";
-            }
-            if ($OpetajaNimi != "Jüri") {
-                echo "<tr><td>Jüri</td></tr>";
-            }
-            if ($OpetajaNimi != "Anneli") {
-                echo "<tr><td>Anneli</td></tr>";
-            }
-
-    }
-?>
-</table>
 </body>
 </html>
